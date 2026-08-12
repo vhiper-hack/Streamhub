@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StreamHub</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #080b12;
+      color: white;
+    }
+
+    header {
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #222733;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .logo span {
+      color: #ff3040;
+    }
+
+    .live {
+      background: #ff3040;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    main {
+      padding: 20px;
+    }
+
+    h2 {
+      margin: 25px 0 15px;
+    }
+
+    .player {
+      background: black;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #292e3a;
+    }
+
+    video {
+      width: 100%;
+      display: block;
+      aspect-ratio: 16 / 9;
+      background: black;
+    }
+
+    .featured-info {
+      padding: 15px;
+    }
+
+    .featured-info h1 {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .featured-info p {
+      color: #9da3b0;
+    }
+
+    .streams {
+      display: grid;
+      gap: 15px;
+    }
+
+    .stream-card {
+      background: #111620;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #242a36;
+    }
+
+    .thumbnail {
+      height: 150px;
+      background: linear-gradient(135deg, #202735, #10131a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 45px;
+    }
+
+    .stream-info {
+      padding: 14px;
+    }
+
+    .stream-info h3 {
+      margin-bottom: 7px;
+    }
+
+    .viewers {
+      color: #8f96a4;
+      font-size: 13px;
+    }
+
+    button {
+      margin-top: 10px;
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 7px;
+      background: #ff3040;
+      color: white;
+      font-weight: bold;
+      font-size: 15px;
+    }
+
+    nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 65px;
+      background: #0d1119;
+      border-top: 1px solid #242a36;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+    }
+
+    nav a {
+      color: #9da3b0;
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    nav a:first-child {
+      color: white;
+    }
+
+    .space {
+      height: 80px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Stream<span>Hub</span></div>
+  <div class="live">● LIVE</div>
+</header>
+
+<main>
+
+  <div class="player">
+    <video controls playsinline
+      src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4">
+    </video>
+
+    <div class="featured-info">
+      <h1>Welcome to StreamHub</h1>
+      <p>Watch your favorite streams in one place.</p>
+    </div>
+  </div>
+
+  <h2>🔴 Live Now</h2>
+
+  <div class="streams">
+
+    <div class="stream-card">
+      <div class="thumbnail">⚽</div>
+
+      <div class="stream-info">
+        <h3>Football Live</h3>
+        <div class="viewers">1.2K viewers</div>
+        <button onclick="playStream('football')">
+          Watch Stream
+        </button>
+      </div>
+    </div>
+
+    <div class="stream-card">
+      <div class="thumbnail">🎮</div>
+
+      <div class="stream-info">
+        <h3>Gaming Live</h3>
+        <div class="viewers">842 viewers</div>
+        <button onclick="playStream('gaming')">
+          Watch Stream
+        </button>
+      </div>
+    </div>
+
+    <div class="stream-card">
+      <div class="thumbnail">🎵</div>
+
+      <div class="stream-info">
+        <h3>Music Live</h3>
+        <div class="viewers">563 viewers</div>
+        <button onclick="playStream('music')">
+          Watch Stream
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="space"></div>
+
+</main>
+
+<nav>
+  <a href="#">🏠 Home</a>
+  <a href="#">🔎 Browse</a>
+  <a href="#">👤 Profile</a>
+</nav>
+
+<script>
+
+function playStream(type) {
+
+  const video = document.querySelector("video");
+
+  // Demo video for now.
+  // Later we will replace this with your own/licensed stream.
+
+  video.src =
+    "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4";
+
+  video.play();
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+}
+
+</script>
+
+</body>
+</html>
